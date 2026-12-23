@@ -102,7 +102,6 @@ cd backend && npm test
 cd frontend && npm test
 
 # Frontend — end-to-end tests (Playwright)
-# The admin login specs expect VITE_ADMIN_KEY=charlemont2026, as set in CI
 cd frontend && npm run test:e2e
 ```
 

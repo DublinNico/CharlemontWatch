@@ -5,9 +5,7 @@ import { MOCK_INCIDENTS } from './helpers/mock-data';
 test.describe('Admin — login', () => {
   test('ET-008: correct credentials → redirected to admin dashboard', async ({ page }) => {
     await interceptApi(page);
-    // /auth was renamed to /cw-admin (gated by ?key=VITE_ADMIN_KEY) to hide
-    // the admin login from public discovery — matches frontend/.env locally
-    await page.goto('/cw-admin?key=charlemont2026');
+    await page.goto('/cw-admin');
 
     await page.locator('input[type="email"]').fill('admin@test.com');
     await page.locator('input[type="password"]').fill('AdminPass123!');
@@ -22,7 +20,7 @@ test.describe('Admin — login', () => {
       route.fulfill({ status: 401, json: { error: 'Invalid credentials' } });
     });
 
-    await page.goto('/cw-admin?key=charlemont2026');
+    await page.goto('/cw-admin');
     await page.locator('input[type="email"]').fill('wrong@test.com');
     await page.locator('input[type="password"]').fill('wrongpass');
     await page.getByRole('button', { name: /Login/i }).click();
