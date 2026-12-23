@@ -119,11 +119,8 @@ jobs:
 
       # All API calls are mocked at the browser network layer (see
       # e2e/helpers/mock-api.ts) — no backend or database needed here.
-      # VITE_ADMIN_KEY matches what the admin login tests hardcode.
       - name: Run E2E tests
         working-directory: frontend
-        env:
-          VITE_ADMIN_KEY: charlemont2026
         run: npx playwright test --grep-invert screenshot
 
       - name: Upload failure diagnostics

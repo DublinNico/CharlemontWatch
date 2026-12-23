@@ -76,7 +76,7 @@ const sendResidentConfirmation = async (incident, residentEmail) => {
 // Send email to admin notifying of new incident
 const sendAdminNotification = async (incident) => {
   const adminEmail = process.env.ADMIN_EMAIL;
-  const adminLink = `${process.env.FRONTEND_URL}/cw-admin?key=${process.env.VITE_ADMIN_KEY || ''}`;
+  const adminLink = `${process.env.FRONTEND_URL}/cw-admin`;
 
   try {
     await send({

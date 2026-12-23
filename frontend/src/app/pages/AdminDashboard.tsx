@@ -241,9 +241,9 @@ export function AdminDashboard() {
   const [actionError, setActionError] = useState('');
   const [reviewingId, setReviewingId] = useState<string | null>(null);
 
-  // Guard: bounce unauthenticated visitors back to the (hidden) login page
+  // Guard: bounce unauthenticated visitors back to the login page
   useEffect(() => {
-    if (!isAuthenticated) navigate(`/cw-admin?key=${import.meta.env.VITE_ADMIN_KEY}`);
+    if (!isAuthenticated) navigate('/cw-admin');
   }, [isAuthenticated, navigate]);
 
   // Refresh the moderation queue whenever it becomes the active tab

@@ -1,6 +1,9 @@
 node_modules/
 dist/
 .env
+.env.production
+.env.local
+.env.*.local
 .DS_Store
 *.log
 coverage/

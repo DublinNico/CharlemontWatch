@@ -1,30 +1,18 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { BrandMark } from '../components/BrandMark';
-import { useNavigate, useSearchParams } from 'react-router';
+import { useNavigate } from 'react-router';
 import { useApp } from '../context/AppContext';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
 
-const ADMIN_KEY = import.meta.env.VITE_ADMIN_KEY;
-
-// Admin login page. Hidden from public navigation — only reachable via
-// /cw-admin?key=<VITE_ADMIN_KEY>; any other visitor is redirected home.
-// This is a UI/navigation gate only, not a security boundary: VITE_ADMIN_KEY
-// is bundled into the client JS and visible to anyone who inspects it.
-// Real authorization is enforced server-side by login + the adminOnly
-// middleware, not by this check.
+// Admin login page at /cw-admin, not linked from public navigation.
+// Authorization is enforced server-side: login returns a JWT and every
+// admin API route requires it via the authenticate + adminOnly middleware.
 export function Auth() {
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
   const { login } = useApp();
 
-  // Gate: bounce anyone without the correct ?key= query param
-  useEffect(() => {
-    if (!ADMIN_KEY || searchParams.get('key') !== ADMIN_KEY) {
-      navigate('/', { replace: true });
-    }
-  }, []);
   const [formData, setFormData] = useState({ email: '', password: '' });
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
