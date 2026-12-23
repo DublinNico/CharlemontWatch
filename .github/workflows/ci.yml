@@ -32,9 +32,15 @@ jobs:
       # to notice. Dev-only tooling (jest,
       # nodemon, artillery) is excluded: it never ships, and the braces
       # advisory (GHSA-vfj7-8cjw-p6xm) covers every version with no fix yet.
+      # scripts/audit-check.js skips the advisories listed in it (currently
+      # the MongoDB driver one, until the mongoose 9 upgrade). npm audit exits
+      # non-zero whenever it finds anything, so its result is written to a
+      # file and the script decides.
       - name: Audit dependencies
         working-directory: backend
-        run: npm audit --audit-level=high --omit=dev
+        run: |
+          npm audit --omit=dev --json > audit.json || true
+          node scripts/audit-check.js < audit.json
 
       - name: Run tests with coverage
         working-directory: backend
